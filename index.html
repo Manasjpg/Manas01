@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ommera Astro Taarot</title>
+<meta name="description" content="Ommera Astro Taarot: astrology and tarot readings. Get a weekly reading by zodiac sign, draw a tarot card and book a birth chart or tarot session.">
+<meta name="theme-color" content="#0d3b2a">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Ommera Astro Taarot">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ommera Astro Taarot, home"><span class="mark" role="img" aria-label="Ommera logo: crescent moon and sun"></span>Ommera</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#reading">Weekly reading</a></li>
+        <li><a href="#readings">Readings</a></li>
+        <li><a class="nav-cta" href="#book">Book a session</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">The moon shows the mood. The sun shows the way.</h1>
+        <p class="lead">Ommera is an astrology and tarot studio. We read your birth chart and your cards together, so the answers you leave with are specific to your life.</p>
+        <div class="btns">
+          <a class="btn fill" href="#reading">Get your weekly reading</a>
+          <a class="btn ghost" href="#book">Book a session</a>
+        </div>
+      </div>
+      <div class="logo-frame" role="img" aria-label="Ommera Astro Taarot logo: a white crescent moon holding a glowing sun, ringed in gold stars"></div>
+    </div>
+  </section>
+
+  <section id="reading" aria-labelledby="h-reading">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-reading">Your week, by sign</h2>
+        <p>Choose your sun sign for this week’s reading, then draw one card to carry with you.</p>
+      </div>
+      <fieldset class="signs" id="signs"><legend>Choose your sun sign</legend></fieldset>
+      <div class="reading-grid">
+        <div class="reading" aria-live="polite">
+          <h3 id="readName">Aries</h3>
+          <div class="dates" id="readDates">Mar 21 – Apr 19</div>
+          <p id="readText"></p>
+          <p class="tiny">Readings are for reflection and entertainment, not medical, legal or financial advice.</p>
+        </div>
+        <div class="deck">
+          <button class="card" id="card" type="button" aria-label="Draw a tarot card">
+            <span class="card-in">
+              <span class="face back"><span>Draw a card</span></span>
+              <span class="face front"><span class="num" id="cNum"></span><span class="glyph" id="cGlyph"></span><span class="name" id="cName"></span></span>
+            </span>
+          </button>
+          <p class="meaning" id="cMeaning" aria-live="polite">Tap the card to turn it over.</p>
+          <button class="btn ghost" id="again" type="button" hidden>Draw again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="readings" aria-labelledby="h-svc">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-svc">Readings</h2>
+        <p>Every session is live and one-to-one. You receive written notes afterward.</p>
+      </div>
+      <ul class="svc">
+        <li><div><h3>Birth chart reading</h3><p>Your sun, moon and rising signs, and what your houses say about work, love and home.</p></div><span class="dur">60 min</span><button class="btn ghost" data-svc="Birth chart reading">Book</button></li>
+        <li><div><h3>Tarot reading</h3><p>A three-card or five-card spread on one question you bring.</p></div><span class="dur">45 min</span><button class="btn ghost" data-svc="Tarot reading">Book</button></li>
+        <li><div><h3>Compatibility reading</h3><p>Two charts side by side: where you meet easily and where you need care.</p></div><span class="dur">60 min</span><button class="btn ghost" data-svc="Compatibility reading">Book</button></li>
+        <li><div><h3>Year-ahead forecast</h3><p>Major transits month by month, with a card for each season.</p></div><span class="dur">75 min</span><button class="btn ghost" data-svc="Year-ahead forecast">Book</button></li>
+        <li><div><h3>One-card question</h3><p>A short session for a single decision.</p></div><span class="dur">15 min</span><button class="btn ghost" data-svc="One-card question">Book</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="h-book">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-book">Book a session</h2>
+        <p>Tell us when and where you were born. Birth time is optional but makes the chart more accurate.</p>
+      </div>
+      <form id="bookForm" novalidate>
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Birth date<input name="dob" type="date" required></label>
+        <label>Birth time (optional)<input name="tob" type="time"></label>
+        <label>Birthplace<input name="place" required></label>
+        <label>Reading<select name="svc" id="svc">
+          <option>Birth chart reading</option><option>Tarot reading</option><option>Compatibility reading</option><option>Year-ahead forecast</option><option>One-card question</option>
+        </select></label>
+        <label class="full">Your question (optional)<textarea name="q"></textarea></label>
+        <div class="full"><button class="btn fill" type="submit">Request this session</button></div>
+        <p class="full" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Ommera Astro Taarot</p>
+    <p>Readings are for reflection and entertainment.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
