@@ -81,3 +81,13 @@ $("bookForm").addEventListener("submit",async e=>{
     m.className="err";m.textContent=err.message;
   }finally{btn.disabled=false;}
 });
+
+// WhatsApp button: the number comes from the Supabase `settings` table via /api/config.
+fetch("/api/config").then(r=>r.ok?r.json():null).then(d=>{
+  const n=d&&String(d.whatsapp||"").replace(/\D/g,"");
+  if(!n)return;
+  const a=$("wa");
+  a.href="https://wa.me/"+n+"?text="+encodeURIComponent("Hello Ommera, I have a question.");
+  a.hidden=false;
+}).catch(()=>{});
+

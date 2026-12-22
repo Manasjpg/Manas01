@@ -36,3 +36,9 @@ Supabase dashboard > Table Editor > `bookings`. Change the `status` column
 ## How it is protected
 - The table has row level security on with no public policies, so the public key cannot read or write it.
 - The server validates every field, limits each email to 3 requests per hour, and ignores bots that fill the hidden `website` field.
+
+## WhatsApp button
+1. Run `supabase/whatsapp.sql` once in the Supabase SQL Editor.
+2. Open Table Editor > `settings`, and set the `value` of the `whatsapp_number` row to your number with the
+   country code, digits only (example: `919876543210`). The button appears on the site within about a minute.
+   Leave it empty to hide the button.
