@@ -1,0 +1,7 @@
+{
+  "name": "ommera-astro-taarot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ommera Astro Taarot: static frontend with a Vercel serverless API and Supabase database",
+  "engines": { "node": ">=18" }
+}

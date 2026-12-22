@@ -60,7 +60,7 @@ document.querySelectorAll("[data-svc]").forEach(b=>b.addEventListener("click",()
   setTimeout(()=>document.querySelector("[name=name]").focus({preventScroll:true}),400);
 }));
 
-$("bookForm").addEventListener("submit",e=>{
+$("bookForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=e.target,m=$("formMsg");
   const missing=["name","email","dob","place"].filter(n=>!f[n].value.trim());
@@ -69,7 +69,15 @@ $("bookForm").addEventListener("submit",e=>{
     m.textContent=missing.length?"Please fill in your name, email, birth date and birthplace.":"Enter a valid email address, such as name@example.com.";
     (missing.length?f[missing[0]]:f.email).focus();return;
   }
-  m.className="";
-  m.textContent="Thank you, "+f.name.value.trim().split(" ")[0]+". Your request for a "+f.svc.value.toLowerCase()+" is received. We will email you with available times.";
-  f.reset();
+  const btn=f.querySelector("[type=submit]");
+  btn.disabled=true;m.className="";m.textContent="Sending your request…";
+  try{
+    const res=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.name.value,email:f.email.value,dob:f.dob.value,tob:f.tob.value,place:f.place.value,svc:f.svc.value,q:f.q.value,website:f.website.value})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||"Something went wrong. Please try again.");
+    m.textContent="Thank you, "+f.name.value.trim().split(" ")[0]+". Your request for a "+f.svc.value.toLowerCase()+" is received. We will email you with available times.";
+    f.reset();
+  }catch(err){
+    m.className="err";m.textContent=err.message;
+  }finally{btn.disabled=false;}
 });
